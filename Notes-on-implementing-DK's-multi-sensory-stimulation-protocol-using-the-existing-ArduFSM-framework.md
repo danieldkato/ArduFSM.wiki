@@ -1,6 +1,6 @@
 #Notes on implementing my multi-sensory stimulation protocol using the existing ArduFSM framework
 
-This page documents some of the considerations that went into merging my personal code for specifying the behavior of multiple Arduino-controlled devices (near-) simultaneously for multisensory stimulation experiments with the ArduFSM framework that Chris developed.
+This page documents some of the things I considered when thinking about how to merge my personal code for specifying the behavior of multiple Arduino-controlled devices (near-) simultaneously for multisensory stimulation experiments with the ArduFSM framework that Chris developed. The problem was that I had developed my own program from scratch, but I wanted to re-cast it in the ArduFSM framework in order to benefit from the features and flexibility already built into the latter, and as part of a broader effort to standardize code across the lab somewhat.
 
 ##Part 1: Background on multisens_hw_control
 
