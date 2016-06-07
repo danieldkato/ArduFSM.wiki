@@ -61,7 +61,7 @@ So far, I have a test program that:
 
 This test program works (at least at baud rates of 9600 and 115200), which leads me to conclude that an object-oriented, polymorphic approach can work.
 
-##Part 2: ArduFSM
+##Part 2: Background on ArduFSM
   
 Now the question is how to take these strategies and implement them in the existing ArduFSM framework. The ArduFSM framework includes more functionality than I currently need, so it might be acceptable to just take a very pared-down version of ArduFSM and merge it with multisens_hw_control somehow. However, it's conceivable that I might ultimately want to start testing more sophisticated behaviors, in which case it may be more of a hassle to have to build out functionality by merging successive portions of ArduFSM piecewise; every round of this kind of expansion requires figuring out which pieces of ArduFSM can be merged independently of each other. Thus, it may be worthwhile to figure out how much ArduFSM functionality can be merged now without unacceptable amounts of superfluous functionality.
 
