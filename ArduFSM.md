@@ -10,8 +10,6 @@ Next to these top-level Python scripts are a number of directories. One of these
 
 The other directories on ArduFSM correspond to individual protocols, which, again, are in some cases specific to a particular behavioral rig. Each one of these protocol directories includes a main Python script, a main Arduino sketch, rig-specific hardware constants, and source code defining some protocol-specific classes for executing times actions (again, like rotating a stepper or waiting for a behavioral response).
 
-Since my computer-side Python code will probably have to change substantially in any case, let's start off by looking at the Arduino code and seeing how much we can conserve. 
-
 At the heart of the main Arduino sketch for any given protocol is a switch case statement nested within `loop`. The `switch case` statement evaluates a variable called `current_state`, and for any given value of `current_state`, it executes a particular block of code (much like an if/then statement). Importantly, the code within each case is and should be something that can execute quickly, i.e. on a millisecond time scale, so that each pass of `loop` can complete as quickly as possible (this means making only sparing use of the `delay` command, which stops the Arduino from doing anything else for the duration of the delay period). Making each pass of `loop` as fast as possible allows the program to perform certain regular actions at a very high frequency, like check for licks.
 
 To illustrate in more detail how this works, let's go through how a typical trial in the TwoChoice protocol might be executed. The code is available at:
