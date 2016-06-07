@@ -69,7 +69,7 @@ Now the question is how to take these strategies and implement them in the exist
 
 I've written a detailed explanation of ArduFSM's functionality and how it works here:
 
-https://github.com/danieldkato/ArduFSM/wiki/DK's-ArduFSM-summary
+https://github.com/danieldkato/ArduFSM/wiki/ArduFSM
 
 ##Part 3: Merging multisens_hw_control and ArduFSM
 `TimedState.loop` might be a reasonable place to iterate through `devPtrs`; that is, for the duration of the stimulus epoch, the switch case statement will call the `run` function of some `TimedState` object corresponding to the stimulus epoch. This in turn will call that `TimedState` object's `loop` function, each call of which will iterate once through the `devPtrs` array and call each device's `Device.update` function. `devPtrs` can be instantiated in the global scope of `States.cpp` so it can be accessed from any `TimedState's loop` function.
