@@ -1,6 +1,6 @@
 #Notes on implementing my multi-sensory stimulation protocol using the existing ArduFSM framework
 
-This page documents some of the things I considered when thinking about how to merge my personal code for specifying the behavior of multiple Arduino-controlled devices (near-) simultaneously for multisensory stimulation experiments with the ArduFSM framework that Chris developed. The problem was that I had developed my own program from scratch, but I wanted to re-cast it in the ArduFSM framework in order to benefit from the features and flexibility already built into the latter, and as part of a broader effort to standardize code across the lab somewhat.
+This page documents some of the things I considered when thinking when merging my personal code for specifying the behavior of multiple Arduino-controlled devices (near-) simultaneously for multisensory stimulation experiments with the ArduFSM framework that Chris developed. The problem was that I had developed my own program from scratch, but I wanted to re-cast it in the ArduFSM framework in order to benefit from the features and flexibility already built into the latter, and as part of a broader effort to standardize code across the lab somewhat.
 
 ##Part 1: Background on multisens_hw_control
 
@@ -53,7 +53,7 @@ Second, in order to use `->update` for each device in the array, `update` must b
 For the time being, `update` takes 4 arguments: a condition index, a start time, a stop time, and the time the trial started.This allows one to specify a device's behavior between an on time and an off time for any number of conditions. I'm not certain that this is the best signature, but it will serve my purposes for now. For testing purposes, each device class also has a `ping` function that just reports back its name. 
 
 ###The status quo:
-So far, I have a test program that: 
+So far [160302], I have a test program that: 
 
 1) defines, instantates and returns an array of device object pointers in a separate configuration file defining a `config_hw` function, 
 
