@@ -14,7 +14,9 @@ Since my computer-side Python code will probably have to change substantially in
 
 At the heart of the main Arduino sketch for any given protocol is a switch case statement nested within `loop`. The `switch case` statement evaluates a variable called `current_state`, and for any given value of `current_state`, it executes a particular block of code (much like an if/then statement). Importantly, the code within each case is and should be something that can execute quickly, i.e. on a millisecond time scale, so that each pass of `loop` can complete as quickly as possible (this means making only sparing use of the `delay` command, which stops the Arduino from doing anything else for the duration of the delay period). Making each pass of `loop` as fast as possible allows the program to perform certain regular actions at a very high frequency, like check for licks.
 
-To illustrate in more detail how this works, let's go through how a typical trial in the TwoChoice protocol might be executed:
+To illustrate in more detail how this works, let's go through how a typical trial in the TwoChoice protocol might be executed. The code is available at:
+
+https://github.com/cxrodgers/ArduFSM/tree/master/TwoChoice
 
 ###Step-by-step description of how ArduFSM TwoChoice protocol works
 
