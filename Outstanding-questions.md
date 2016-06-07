@@ -5,7 +5,7 @@
 
 3. Why is `take_actions()` defined in the main sketch rather than in States.cpp?*           
 
-...Also, how does this even work? The main sketch includes States.h, but States.h doesn't declare param_values; rather, param_values is defined in States.cpp. param_values is declared extern at the beginning of the main sketch, but isn't actually defined in any of the included code, so how does a function in the main sketch access param_values?
+   Also, how does this even work? The main sketch includes States.h, but States.h doesn't declare param_values; rather, param_values is defined in States.cpp. param_values is declared extern at the beginning of the main sketch, but isn't actually defined in any of the included code, so how does a function in the main sketch access param_values?
 
 4. What data type exactly is touched?
  
