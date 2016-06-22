@@ -21,7 +21,7 @@ where `number` stands in for the number of trial parameters. This will make the 
 
 Choose an ordering for the trial parameters so that each element of `param_values` always represents the same trial parameter. Remembering an arbitrary numeric index for each trial parameter may be inconvenient if there are many trial parameters, so it may be worthwhile to substitute numeric indices with sensible names that more obviously refer to some trial parameter. To do so, in States.h, use the syntax: 
 
-    #define `idxName` `idxValue`
+    #define idxName idxValue
 
 for each trial parameter, where `idxValue` stands in for the numeric index of that trial parameter in `param_values`, and `idxValue` stands in for some more readily human-interpretable name that will be treated as equivalent to `idxValue`. Then on, `param_values[idxName]` will be equivalent to `param_values[idxValue]`.  
 
