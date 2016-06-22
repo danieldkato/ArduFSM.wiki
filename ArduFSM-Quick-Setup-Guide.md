@@ -15,15 +15,15 @@ Note that you should NOT list these states as Strings; just type the name of the
 ###3: Identify the trial parameters of the task. 
 Count them up and set the number of trial parameters for the protocol in States.h using: 
 
-    #define N_TRIAL_PARAMS <number>
+    #define N_TRIAL_PARAMS number
 
-where '<number>' stands in for the number of trial parameters. This will make the array `param_values` the appropriate length. Now, each element in this array can represent one trial parameter. 
+where `number` stands in for the number of trial parameters. This will make the array `param_values` the appropriate length. Now, each element in this array can represent one trial parameter. 
 
 Choose an ordering for the trial parameters so that each element of `param_values` always represents the same trial parameter. Remembering an arbitrary numeric index for each trial parameter may be inconvenient if there are many trial parameters, so it may be worthwhile to substitute numeric indices with sensible names that more obviously refer to some trial parameter. To do so, in States.h, use the syntax: 
 
-    #define <idxName> <idxValue> 
+    #define `idxName` `idxValue`
 
-for each trial parameter, where `<idxValue>` stands in for the numeric index of that trial parameter in `param_values`, and `<idxValue>` stands in for some more readily human-interpretable name that will be treated as equivalent to `<idxValue>`. Then on, `param_values[<idxName>]` will be equivalent to `param_values[<idxValue>]`.  
+for each trial parameter, where `idxValue` stands in for the numeric index of that trial parameter in `param_values`, and `idxValue` stands in for some more readily human-interpretable name that will be treated as equivalent to `idxValue`. Then on, `param_values[idxName]` will be equivalent to `param_values[idxValue]`.  
 
 
 ###4: Decide on abbreviations for each trial parameter. 
@@ -47,9 +47,9 @@ Using 1 for yes and 0 for no, set these in  in:
 ###7: Identify the results parameters. 
 Count them up and enter the number of results parameters in State.h using: 
 
-    #define N_TRIAL_RESULTS <number> 
+    #define N_TRIAL_RESULTS number 
 
-where `<number>` stands in for the number of results parameters. This will make the array `results_values` the appropriate length. Choose an ordering for these as you did for trial parameters in step #3.   
+where `number` stands in for the number of results parameters. This will make the array `results_values` the appropriate length. Choose an ordering for these as you did for trial parameters in step #3.   
 
 
 ###8: Decide abbreviations for each result parameter. 
@@ -79,9 +79,9 @@ These functions are also where you build in the logical structure of the experim
 ###11: Instantiate any states represented by objects.
 For each state that is represented by a class, instantiate it at the beginning of `loop()` in the main sketch using the syntax: 
 
-    static <StateClass> <state_instance>(<params>)
+    static StateClass state_instance(params)
 
-where `<StateClass>` stands in for the corresponding class, `<state_instance>` stands in for the name of an instance of that class you are creating, and `<params>` stands in for the parameters you are initializing the instance with. The `static` means that the object will only be instantiated on the first pass of `loop()`, so that it's not re-created over and over again on every pass.    
+where `StateClass` stands in for the corresponding class, `state_instance` stands in for the name of an instance of that class you are creating, and `params` stands in for the parameters you are initializing the instance with. The `static` means that the object will only be instantiated on the first pass of `loop()`, so that it's not re-created over and over again on every pass.    
 
 
 ###12: Add your states to the `switch case` statement.
