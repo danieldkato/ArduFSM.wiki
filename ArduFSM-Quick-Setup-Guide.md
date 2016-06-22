@@ -1,4 +1,3 @@
-#Quick setup guide to creating a new protocol 
 This page includes step-by-step instructions on creating a new ArduFSM protocol.
 
 ##1: Create the protocol directory.
