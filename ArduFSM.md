@@ -15,12 +15,14 @@ The code for ArduFSM is contained in a repository available on [github](https://
  2. Protocol-independent, Arduino-side C++ libraries 
  3. Protocol-specific directories
 
+
 ###1) Protocol-independent desktop-side Python scripts
 ArduFSM includes a number of Python modules and scripts used across all protocols. These include things like:
 
 * `chat.py`, a module that defines classes for managing and logging communications between a desktop computer and an Arduino
 * `Scheduler.py`, code for deciding the parameters of upcoming trials
 * `TrialSpeak.py`, code for generating commands to send to the Arduino
+
 
 ###2) Protocol-independent Arduino-side C++ libraries
 One top-level directory, `library`, contains C++ libraries for use in the Arduino-side code across different behavioral protocols. These include:
@@ -29,15 +31,16 @@ One top-level directory, `library`, contains C++ libraries for use in the Arduin
 * `chat`, which defines functions used to communicate between the Arduino and the desktop-side program
 * `mpr121`, which defines functions for reading input from a capacitative touch sensor.
 
+
 ###3) Protocol directories
-The remaining directories contain files specific to individual protocols. These are things like `TwoChoice`, `PassiveDetect`, `MultiSens`, etc. These directories contain the programs that are actually called by the user when executing the experiment. Each protocol directory should include at least four main files: 
+The remaining directories each correspond to a single protocol. These are things like `TwoChoice`, `PassiveDetect`, `MultiSens`, etc. Each such directory contains files specific to an individual protocol; these include the scripts actually run by the user at the time of the experiment. Each protocol directory should include at least four main files: 
  
 * `main.py`, the main desktop-side program to be executed at the time of the experiment
 * `protocol.ino`, (where `protocol` stands in for a protocol name), the main sketch running on the Arduino
 * `States.h` and `States.cpp`, source code files defining state-dependent operations for the current protocol
 * `hwconstants.h`, a header file defining pin numbers, etc., for particular behavior rigs
  
-At the heart of the main `protocol.ino` sketch for any given protocol is a `switch case` statement nested within Arduino's main `loop` function. The `switch case` statement evaluates a variable called `current_state`, and, for any given value, executes a particular block of code (much like an `if` statement). 
+At the heart of the main `protocol.ino` sketch is a `switch case` statement nested within Arduino's main `loop` function. The `switch case` statement evaluates a variable called `current_state`, and, for any given value, executes a particular block of code (much like an `if` statement). 
 
 Importantly, the code within each `case` should be something that can execute quickly, i.e. on a millisecond time scale, so that each pass of `loop` can complete as quickly as possible; this allows the program to regularly perform certain actions, like checking for licks, at a very high frequency. This means making sparing use of the `delay` command, which stops the Arduino from doing anything else for the duration of the delay period.
 
