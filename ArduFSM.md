@@ -1,8 +1,8 @@
-The ArduFSM framework is encapsulated in a git repository available at:
+ArduFSM is a framework for running behavioral protocols on an Arduino microcontroller using a finite-state machine architecture. The code for ArduFSM is encapsulated in a git repository available at:
 
 https://github.com/cxrodgers/ArduFSM.git
 
-ArduFSM is used for running a number of distinct behavioral protocols, some of which are specific to particular behavioral rigs. At the top level, the ArduFSM repository includes a number of python scripts shared by all protocols; these are for things like scheduling trials, communicating serial data to and from the Arduino, and plotting the animal's performance. I'm likely to make use of chat.py for communicating to and from the Arduino, but I will probably have to write my own top-level Python scripts for scheduling trials; the existing scripts are very specific to Chris' behavior, and don't accomodate for having to control a monitor in parallel with an Arduino.
+ArduFSM is used for running a number of distinct behavioral protocols. At the top level, the ArduFSM repository includes a number of python scripts shared by all protocols; these are for things like scheduling trials, communicating serial data to and from the Arduino, and plotting the animal's performance. I'm likely to make use of chat.py for communicating to and from the Arduino, but I will probably have to write my own top-level Python scripts for scheduling trials; the existing scripts are very specific to Chris' behavior, and don't accomodate for having to control a monitor in parallel with an Arduino.
 
 Next to these top-level Python scripts are a number of directories. One of these directories is a library containing Arduino sketches and C++ source code for use in every behavioral protocol, like Arduino functions for reading data from the serial port, detecting contacts from an MPR121 capacitative touch sensor, as well as classes for executing certain timed actions (like rotating a stepper or waiting for a behavioral response).
 
