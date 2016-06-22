@@ -1,4 +1,4 @@
-##OVERVIEW
+###OVERVIEW
 ArduFSM is a framework for running behavioral protocols on an Arduino microcontroller using a [finite-state machine](https://en.wikipedia.org/wiki/Finite-state_machine) architecture. The code for ArduFSM is encapsulated in a git repository available at:
 
 https://github.com/cxrodgers/ArduFSM.git
@@ -9,14 +9,14 @@ The **_desktop-side_** code is responsible for setting trial parameters, sending
 
 The **_Arduino-side_** code is responsible for listening for trial parameters from the desktop program, waiting for permission from the desktop to initiate trials, controlling trial-related hardware to execute trials, recording responses from the subject and transmitting trial results back to the desktop-side program, and advancing the state of a finite state machine program running on the Ardunio.  
 
-##PROGRAM STRUCTURE
+###PROGRAM STRUCTURE
 The code for ArduFSM is contained in a repository available on [github](https://github.com/cxrodgers/ArduFSM.git). The contents of the repository can be divided into three different types: 
  1. Protocol-independent, desktop-side Python scripts 
  2. Protocol-independent, Arduino-side C++ libraries 
  3. Protocol-specific directories
 
 
-###1) Protocol-independent desktop-side Python scripts
+####1) Protocol-independent desktop-side Python scripts
 ArduFSM includes a number of Python modules and scripts used across all protocols. These include things like:
 
 * `chat.py`, a module that defines classes for managing and logging communications between a desktop computer and an Arduino
@@ -24,7 +24,7 @@ ArduFSM includes a number of Python modules and scripts used across all protocol
 * `TrialSpeak.py`, code for generating commands to send to the Arduino
 
 
-###2) Protocol-independent Arduino-side C++ libraries
+####2) Protocol-independent Arduino-side C++ libraries
 One top-level directory, `library`, contains C++ libraries for use in the Arduino-side code across different behavioral protocols. These include:
 
 * `TimedState`, which defines classes used to control the Arduino's behavior during certain task epochs
@@ -32,7 +32,7 @@ One top-level directory, `library`, contains C++ libraries for use in the Arduin
 * `mpr121`, which defines functions for reading input from a capacitative touch sensor.
 
 
-###3) Protocol directories
+####3) Protocol directories
 The remaining directories each correspond to a single protocol. These are things like `TwoChoice`, `PassiveDetect`, `MultiSens`, etc. Each such directory contains files specific to an individual protocol; these include the scripts actually run by the user at the time of the experiment. Each protocol directory should include at least four main files: 
  
 * `main.py`, the main desktop-side program to be executed at the time of the experiment
