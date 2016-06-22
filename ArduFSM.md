@@ -18,24 +18,24 @@ The code for ArduFSM is contained in a repository available on [github](https://
 ###1) Protocol-independent desktop-side Python scripts
 ArduFSM includes a number of Python modules and scripts used across all protocols. These include things like:
 
- * `chat.py`, a module that defines classes for managing and logging communications between a desktop computer and an Arduino
- * `Scheduler.py`, code for deciding the parameters of upcoming trials
- * `TrialSpeak.py`, code for generating commands to send to the Arduino
+* `chat.py`, a module that defines classes for managing and logging communications between a desktop computer and an Arduino
+* `Scheduler.py`, code for deciding the parameters of upcoming trials
+* `TrialSpeak.py`, code for generating commands to send to the Arduino
 
 ###2) Protocol-independent Arduino-side C++ libraries
 One top-level directory, `library`, contains C++ libraries for use in the Arduino-side code across different behavioral protocols. These include:
 
- * `TimedState`, which defines classes used to control the Arduino's behavior during certain task epochs
- * `chat`, which defines functions used to communicate between the Arduino and the desktop-side program
- * `mpr121`, which defines functions for reading input from a capacitative touch sensor.
+* `TimedState`, which defines classes used to control the Arduino's behavior during certain task epochs
+* `chat`, which defines functions used to communicate between the Arduino and the desktop-side program
+* `mpr121`, which defines functions for reading input from a capacitative touch sensor.
 
 ###3) Protocol directories
 The remaining directories contain files specific to individual protocols. These are things like `TwoChoice`, `PassiveDetect`, `MultiSens`, etc. These directories contain the programs that are actually called by the user when executing the experiment. Each protocol directory should include at least four main files: 
  
- * `main.py`, the main desktop-side program to be executed at the time of the experiment
- * `protocol.ino`, (where `protocol` stands in for a protocol name), the main sketch running on the Arduino
- * `States.h` and `States.cpp`, source code files defining state-dependent operations for the current protocol
- * `hwconstants.h`, a header file defining pin numbers, etc., for particular behavior rigs
+* `main.py`, the main desktop-side program to be executed at the time of the experiment
+* `protocol.ino`, (where `protocol` stands in for a protocol name), the main sketch running on the Arduino
+* `States.h` and `States.cpp`, source code files defining state-dependent operations for the current protocol
+* `hwconstants.h`, a header file defining pin numbers, etc., for particular behavior rigs
  
 At the heart of the main `protocol.ino` sketch for any given protocol is a `switch case` statement nested within Arduino's main `loop` function. The `switch case` statement evaluates a variable called `current_state`, and, for any given value, executes a particular block of code (much like an `if` statement). 
 
