@@ -2,7 +2,14 @@ ArduFSM is a framework for running behavioral protocols on an Arduino microcontr
 
 https://github.com/cxrodgers/ArduFSM.git
 
-ArduFSM is used for running a number of distinct behavioral protocols. At the top level, the ArduFSM repository includes a number of python scripts shared by all protocols; these are for things like scheduling trials, communicating serial data to and from the Arduino, and plotting the animal's performance. I'm likely to make use of chat.py for communicating to and from the Arduino, but I will probably have to write my own top-level Python scripts for scheduling trials; the existing scripts are very specific to Chris' behavior, and don't accomodate for having to control a monitor in parallel with an Arduino.
+ArduFSM is used for running a number of distinct behavioral protocols. Each protocol consists of separate desktop-side and Arduino-side code. The desktop-side code is responsible for setting trial parameters, sending trial parameters to the Arduino over a serial port connection, granting the Arduino permission to initiate the upcoming trial, and listening for acknowledgement messages and trial results transmitted back from the Arduino; the Arduino-side code is responsible for listening for trial parameters from the desktop program, waiting for permission from the desktop to initiate trials, executing trials by controlling trial-related hardware, recording responses from the subject, and transmitting trial results back to the desktop-side program.  
+
+At the top level, the ArduFSM repository includes a number of python scripts shared by all protocols; these include things like:
+
+ * `chat.py`, a module that defines classes and functions for managing and logging communications between an instance of Python running on a desktop computer and an Arduino microcontroller
+ * 
+
+ for things like scheduling trials, communicating serial data to and from the Arduino, and plotting the animal's performance. I'm likely to make use of chat.py for communicating to and from the Arduino, but I will probably have to write my own top-level Python scripts for scheduling trials; the existing scripts are very specific to Chris' behavior, and don't accomodate for having to control a monitor in parallel with an Arduino.
 
 Next to these top-level Python scripts are a number of directories. One of these directories is a library containing Arduino sketches and C++ source code for use in every behavioral protocol, like Arduino functions for reading data from the serial port, detecting contacts from an MPR121 capacitative touch sensor, as well as classes for executing certain timed actions (like rotating a stepper or waiting for a behavioral response).
 
